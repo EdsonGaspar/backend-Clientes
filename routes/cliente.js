@@ -42,4 +42,11 @@ router.put("/:id", (req, res) => {
   );
 });
 
+router.delete("/:id", (req, res) => {
+  db.query("CALL deletarCliente(?)", [req.params.id], (err) => {
+    if (err) return res.status(500).json(err);
+    res.json({ message: "Cliente deletado com sucesso!" });
+  });
+});
+
 module.exports = router;
