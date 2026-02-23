@@ -1,0 +1,20 @@
+const express = require("express");
+const router = express.Router();
+const db = require("../db"); //Utilizacao do banco de dados
+
+//Criando rota para inserir cliente
+router.post("/", (req, res) => {
+  const { nome, email, telefone, endereco } = req.body;
+
+  //Chamada do procedimento armazenado
+  db.query(
+    "CALL inserirCliente(?,?,?,?)",
+    [nome, email, telefone, endereco],
+    (err) => {
+      if (err) return res.status(500).json(err);
+      res.json({ message: "Cliente inserido com sucesso!" });
+    },
+  );
+});
+
+module.exports = router;
