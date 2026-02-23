@@ -17,4 +17,18 @@ router.post("/", (req, res) => {
   );
 });
 
+router.put("/:id", (req, res) => {
+  const { nome, email, telefone, endereco } = req.body;
+  const { id } = req.params;
+
+  db.query(
+    "CALL actualizarCliente(?,?,?,?,?)",
+    [id, nome, email, telefone, endereco],
+    (err) => {
+      if (err) return res.status(500).json(err);
+      res.json({ message: "Cliente actualizado com sucesso!" });
+    },
+  );
+});
+
 module.exports = router;
