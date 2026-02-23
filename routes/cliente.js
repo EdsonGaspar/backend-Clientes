@@ -17,6 +17,17 @@ router.post("/", (req, res) => {
   );
 });
 
+//Consultar clientes
+router.get("/", (req, res) => {
+  const nome = req.query.nome || "";
+
+  db.query("CALL consulteCliente(?)", [nome], (err, results) => {
+    if (err) return res.status(500).json(err);
+    res.json(results[0]);
+  });
+});
+
+//Rota actualizar cliente
 router.put("/:id", (req, res) => {
   const { nome, email, telefone, endereco } = req.body;
   const { id } = req.params;

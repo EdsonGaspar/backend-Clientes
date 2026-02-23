@@ -52,3 +52,15 @@ WHERE id = p_id;
 END //
 
 DELIMITER;
+
+DELIMITER //
+
+CREATE PROCEDURE deletarCliente(
+    IN p_id INT,
+)
+
+BEGIN 
+    DELETE FROM cliente WHERE id = p_id;
+END //
+
+DELIMITER ;
